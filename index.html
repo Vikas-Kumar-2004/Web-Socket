@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Simple Example</title>
+</head>
+<body>
+    <h2>Socket.IO Frontend</h2>
+    <button onclick="sendMessage()">Send Message</button>
+
+    <!-- Socket.IO client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script>
+        // Connect to backend
+        const socket = io("http://localhost:3000");
+
+        // When connected
+        socket.on("connect", () => {
+            console.log("✅ Connected to backend:", socket.id);
+        });
+
+        // Send message to backend
+        function sendMessage() {
+            socket.emit("message", "Hello from frontend 👋");
+        }
+
+        // Receive message from backend
+        socket.on("reply", (data) => {
+            console.log("Reply from backend:", data);
+        });
+    </script>
+</body>
+</html>
